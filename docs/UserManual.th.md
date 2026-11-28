@@ -11,9 +11,10 @@
 6. [Workflow มาตรฐาน](#6-workflow-มาตรฐาน)
 7. [Metadata View](#7-metadata-view)
 8. [Timeline Detail](#8-timeline-detail)
-9. [ฟีเจอร์เสริม](#9-ฟีเจอร์เสริม)
-10. [Keyboard Shortcuts](#10-keyboard-shortcuts)
-11. [ลิงก์และทรัพยากร](#11-ลิงก์และทรัพยากร)
+9. [Preview View](#9-preview-view)
+10. [ฟีเจอร์เสริม](#10-ฟีเจอร์เสริม)
+11. [Keyboard Shortcuts](#11-keyboard-shortcuts)
+12. [ลิงก์และทรัพยากร](#12-ลิงก์และทรัพยากร)
 
 ---
 
@@ -514,7 +515,8 @@ Auto Speed คำนวณ `Rec FPS ÷ Project FPS × 100`
 3. เลือก matching rule โดยควรใช้ Filename/Path แบบ exact ก่อน ส่วน report ที่มีโครงสร้างอาจใช้ Reel + Clip หรือ filename token
 4. Map source column ไป field ที่มีอยู่, Ignore หรือสร้าง custom field ใหม่
 5. ตรวจจำนวน matched, needs review และ skipped ก่อน Apply
-   - **Shot / Cut** (เมื่อ report มีคอลัมน์ shot หรือ cut): Final Cut Pro มีช่อง Scene กับ Take แต่ไม่มี Shot เลือกไม่รวม, รวมเข้า Scene (1.11_7, 24C3) หรือรวมเข้า Take (7_1) คั่นด้วย `_` `/` `-` `.` `C` `S` หรือพิมพ์เอง ถ้ารวมเข้า Scene ช่อง **ตั้ง Scene Grouping ให้แยกกลับด้วยตัวคั่นนี้** จะตั้งกฎ Scene Grouping ให้ใช้ตัวคั่นเดียวกัน
+   - **จำค่าที่เลือก**: ช่องที่เลือกให้แต่ละคอลัมน์จะจำไว้ตามชื่อคอลัมน์ report ครั้งต่อไปที่มีคอลัมน์ชื่อเดียวกันจะจับคู่ให้เอง (Description → Note, FPS → Rec FPS) แถวนั้นจะมีป้าย **จำไว้** กด **ล้างค่าที่จำไว้** เพื่อกลับไปจับคู่จากชื่อเหมือนครั้งแรก
+   - **รวมค่า**: ส่งสองคอลัมน์ขึ้นไปไปที่ช่องเดียวกัน (Episode, Scene และ Shot ไปที่ Scene) แล้วค่าจะรวมเป็นค่าเดียว เรียงลำดับด้วย ‹ › และเลือกตัวคั่นระหว่างแต่ละคู่ได้ `_` `/` `-` `.` เว้นวรรค `C` `S` ตัวอย่างใช้แถวแรก (EP03 + 1.11 + 7 → EP03_1.11_7) ส่วนที่ว่างจะถูกข้ามพร้อมตัวคั่นของมัน ถ้ารวมเข้า Scene ช่องติ๊กจะตั้ง Scene Grouping ให้แยกส่วนสุดท้ายกลับออกมา (ตัวอักษรใช้แบบ cut marker สัญลักษณ์ใช้แบบ separator) ลำดับและตัวคั่นก็จำไว้ด้วย
    - **เติมช่องว่าง**: ช่อง Lens, FPS, Sync, MOS, T-Stop, Filter หรือ Description ที่ว่างมักหมายถึง "เหมือนข้างบน" เลือกปล่อยว่าง, เติมจากแถวบนใน shot เดียวกัน (เริ่มใหม่เมื่อขึ้น shot หรือ scene ใหม่) หรือเติมจากแถวบนจนกว่าจะเปลี่ยน และเลือกคอลัมน์ได้ Slate End, Good Take และ note ไม่ถูกเติม
    - ตารางพรีวิวแสดงแถวตามที่จะ import ช่องที่ถูกเติมเป็นสีฟ้า แอปจำทั้งสองค่าไว้
 6. ปล่อย **Overwrite manual edits** เป็นปิด เว้นแต่ต้องการให้ report ทับงาน manual เดิม
@@ -571,9 +573,45 @@ Auto Lock เปิดเป็นค่าเริ่มต้น ปิดเ
 
 ---
 
-## 9. ฟีเจอร์เสริม
+## 9. Preview View
 
-### 9.1 Detect Slate
+Preview (`Cmd+3` หรือปุ่ม **Preview** บนแถบเหนือตาราง) แสดง sync clip และ multicam ทุกตัวแบบที่ export จะสร้างตามค่าที่ตั้งไว้ ก่อน export จริง
+
+### 9.1 การ์ด
+
+- การ์ดหนึ่งใบต่อ multicam (หนึ่งไฟล์เสียง) หรือต่อ sync clip ตามด้วยคลิปที่ไม่มีเสียง เลื่อนเมาส์บนการ์ดเพื่อ skim กล้อง
+- ป้ายบอกว่าคลิปจะกลายเป็นอะไร (**MC · 3**, **SYNC**, **NO AUDIO**) มีคำเตือนสำหรับคลิปไม่มีเสียง, sync ความมั่นใจต่ำ และชื่อที่ต้องใช้ชื่อเสียงแทน **+ 50FPS 1×** แปลว่า Export Video Speed Duplicate จะเพิ่มคลิปความเร็วปกติ
+- **All / Multicam / Sync clips / Not synced / Needs a look** กรองการ์ด (อยู่ตำแหน่งเดียวกับตัวกรองของตาราง Sync) **Group By** แบ่งกลุ่มตาม Scene, Reel, folder หรือ keyword **Export As** สลับ Multicam / Sync Clips ได้ที่นี่เหมือนใน sidebar แถบเลื่อนปรับขนาดการ์ด
+- ช่องค้นหาหลักค้นการ์ดจากชื่อ ไฟล์ scene take หรือ metadata ใดก็ได้
+- **+** บนการ์ด: **Add Audio** สำหรับคลิปไม่มีเสียง (กลายเป็น sync clip หรือ angle ของ multicam ตาม Export As) และ **Add Angle** สำหรับ multicam
+
+### 9.2 การเปิดการ์ด
+
+ดับเบิลคลิกการ์ด กด `Esc` หรือ `Cmd+[` เพื่อกลับไปหน้าคลิปทั้งหมด
+
+- viewer แสดงภาพตามขนาดเฟรมของโปรเจกต์ พร้อม Fit / Fill และ Safety Crop เหมือนใน Final Cut Pro ปุ่มมุมขวาบน (หรือ `Shift+Cmd+F`) เล่นเต็มจอ และ Video Output แสดงบนจอที่สอง
+- angle viewer ด้านซ้ายเล่นทุกกล้องตามเวลาจริง คลิก angle หรือกด `1`–`9` (บนลงล่าง) เพื่อดู
+- ใต้ภาพ: แถบ scrub (marker ของ FCP, จุด sync, จุด slate), เล่น, timecode, เลื่อนทีละเฟรม, **Video Speed** ของกล้องที่ดู และ **Set Sync Point**
+- **What Final Cut Pro gets** บอกชื่อ angle เสียง เฟรม การ trim และคลิปความเร็วปกติ
+- ลากเส้นแบ่งระหว่างส่วนต่างๆ เพื่อปรับขนาด (track ใน timeline ขยายตาม) ดับเบิลคลิกเส้นเพื่อกลับขนาดเริ่มต้น
+
+### 9.3 การแก้ Sync
+
+timeline ทำงานเหมือน Timeline Detail ใน Sync View: ชี้เพื่อ skim, `Space` เล่น (ระหว่าง skim จะเล่นจากจุดนั้น), `J` `K` `L`, Option+scroll หรือ pinch เพื่อซูม, scroll ด้านข้างเพื่อเลื่อน, `Cmd++` / `Cmd+-` / `0` ซูมและพอดี
+
+- **เลื่อน**: ลาก lane กล้องหรือเสียง lane นั้นขยับอย่างเดียว เมื่อเปิด **Snapping** (`N`) จุดเริ่ม จุดจบ จุดตบ จุด sync และ marker จะติด playhead หรือเลือก lane แล้วกด `,` / `.` (Shift: 10 เฟรม)
+- **จุด sync**: วาง playhead ตรงเสียงตบในกล้องแล้วกด `M` จากนั้นตรงเสียงตบในไฟล์เสียงแล้วกด `M` กล้องจะเลื่อนให้สองจุดตรงกัน
+- **Detect Slate** หาเสียงตบ **Use Detect Slate** (สีเหลือง) จัดให้ตรง แล้วเป็น **Slate in Use**
+- **Resync** sync กล้องที่เลือกใหม่ หรือทุก angle ทีละตัว ด้วย waveform หรือ timecode แต่ละ lane กล้องบอกวิธีที่ sync อยู่ (Waveform, Timecode, Slate, Manual, แก้จาก Preview)
+- **Add Angle** แสดงคลิปที่ยังไม่มีเสียง เรียงตัวที่น่าจะใช่ก่อน (Scene และ Take เดียวกัน, Scene เดียวกัน, timecode ตรงช่วงกับเสียง) มีตัวเล่น (`Space`) และ skim คลิปที่ sync กับไฟล์เสียงอื่นอยู่แล้วจะไม่แสดง **Remove Angle** ถามยืนยันก่อน
+- แถวเสียงแสดงทีละช่อง พร้อมปุ่ม mute (ติดไปกับ export เหมือน Sync View; Option-คลิกเพื่อฟังช่องเดียว) และ fader ปรับเสียงสำหรับฟัง
+- ทุกการแก้ไปที่ตาราง Sync พร้อมป้ายว่าแก้จาก Preview และ `Cmd+Z` ย้อนได้ **ย้อนกลับ** คืนคลิปเป็นแบบตอนที่เปิด
+
+---
+
+## 10. ฟีเจอร์เสริม
+
+### 10.1 Detect Slate
 
 **Slate (กระดานกำกับช็อต) คืออะไร?**
 
@@ -665,7 +703,7 @@ Detect Slate ใช้ได้กับคลิปที่ Waveform หรื
 
 **คำแนะนำ:** ใช้ Detect Slate เป็น **จุดเริ่มต้น** เท่านั้น — ตรวจสอบและปรับแต่งด้วย Manual Sync เสมอ
 
-### 9.2 Auto Speed
+### 10.2 Auto Speed
 
 **Auto Speed คืออะไร?**
 
@@ -715,7 +753,7 @@ Auto Speed จะทำงานเมื่อคลิปมี metadata ข�
    - ความเร็วจะถูกบันทึกใน FCPXML
    - เมื่อ import เข้า Final Cut Pro คลิปจะเล่นด้วยความเร็วที่คำนวณ
 
-### 9.3 Project Files (.wmproj)
+### 10.3 Project Files (.wmproj)
 
 **.wmproj คืออะไร?**
 
@@ -751,7 +789,7 @@ Auto Speed จะทำงานเมื่อคลิปมี metadata ข�
 
 ---
 
-### 9.4 Video Output บนจอที่สอง
+### 10.4 Video Output บนจอที่สอง
 
 แสดงภาพเต็มจอบนจออีกจอหนึ่ง ขณะที่ยังทำงานบนจอหลักได้ตามปกติ
 
@@ -761,7 +799,7 @@ Auto Speed จะทำงานเมื่อคลิปมี metadata ข�
 - **Overlay (burn-in):** **View → แสดง Overlay บน Output** เปิดใช้ และ **View → Output Overlay…** เลือกสิ่งที่แสดง เลือกได้ทั้ง Source Timecode, Audio Timecode, ชื่อไฟล์วิดีโอและเสียง, Scene, Take, Reel, Camera Name, Angle, Note, สถานะ Sync, Speed, Rec FPS และข้อความเอง กำหนดตำแหน่งได้ 6 จุด (บนหรือล่าง ซ้าย กลาง หรือขวา) พร้อมหรือไม่พร้อมป้ายกำกับสั้น (SRC, SC, TK…) และลากเรียงลำดับได้ ปรับขนาดตัวอักษร สี (ขาวหรือเหลือง) พื้นหลัง และระยะขอบได้ พร้อมภาพตัวอย่าง แอปจำค่าที่ตั้งไว้
 - ถ้ามีจอเดียว คำสั่งนี้จะใช้ไม่ได้ ("ต่อจอที่สองก่อน") และถ้าถอดจอ output ออก Video Output จะปิดเอง
 
-## 10. Keyboard Shortcuts
+## 11. Keyboard Shortcuts
 
 **ปรับเอง:** **Help → Keyboard Shortcuts…** แสดงทุกคำสั่ง คลิกปุ่มของคำสั่งแล้วกดปุ่มใหม่ (Esc ยกเลิก) หน้าต่างจะเตือนเมื่อปุ่มนั้นถูกใช้กับคำสั่งอื่นอยู่ ซึ่งคำสั่งนั้นจะเลิกใช้ปุ่มนี้ Reset คืนค่าทีละคำสั่ง Reset All คืนค่าทั้งหมด คำสั่งที่ยังไม่มีปุ่ม — Detect Slate, Use Detect Slate, Lock Sync, Auto Lock, Timeline Detail, Send to Final Cut Pro, overlay ของ output และการตั้งค่า, เปิด Mini Player — กำหนดปุ่มให้ได้ ตารางด้านล่างคือปุ่มเริ่มต้น
 
@@ -777,8 +815,8 @@ Auto Speed จะทำงานเมื่อคลิปมี metadata ข�
 | Open Media Files | `Shift+Cmd+I` |
 | Viewer เต็มจอ | `Shift+Cmd+F` |
 | คู่มือการใช้งาน | `Shift+Cmd+/` |
-| Sync View / Metadata View | `Cmd+1` / `Cmd+2` |
-| แสดง/ซ่อน Sidebar | `Cmd+3` |
+| Sync View / Metadata View / Preview | `Cmd+1` / `Cmd+2` / `Cmd+3` |
+| แสดง/ซ่อน Sidebar | `Cmd+4` |
 | Focus ช่อง Search | `Option+F` |
 | Import / Export Metadata | `Option+Cmd+I` / `Option+Cmd+E` |
 
@@ -867,9 +905,24 @@ Auto Speed จะทำงานเมื่อคลิปมี metadata ข�
 
 ดูรายการทั้งหมดแบบค้นหาได้จาก **Help → Keyboard Shortcuts…**
 
+### Preview
+| การทำงาน | Shortcut |
+|--------|----------|
+| เปิด Preview | `Cmd+3` |
+| เปิดการ์ด / กลับหน้าคลิปทั้งหมด | ดับเบิลคลิก / `Esc` หรือ `Cmd+[` |
+| ดู angle 1–9 | `1`–`9` |
+| เล่น / หยุด, shuttle | `Space`, `J` `K` `L` |
+| เลื่อนทีละเฟรม | `←` / `→` |
+| เลื่อน lane ที่เลือก | `,` / `.` (Shift: 10 เฟรม) |
+| จุด sync | `M` |
+| Snapping | `N` |
+| Skimming / skim เสียง | `S` / `Shift+S` |
+| ซูม, พอดี, เลื่อน | `Cmd++` / `Cmd+-`, `0`, `[` / `]` |
+| เต็มจอ | `Shift+Cmd+F` |
+
 ---
 
-## 11. ลิงก์และทรัพยากร
+## 12. ลิงก์และทรัพยากร
 
 ### ดาวน์โหลดและเอกสาร
 
@@ -957,6 +1010,6 @@ Timecode คือระบบการกำหนด "ที่อยู่เ
 
 ---
 
-**WaveformMatcher v1.5.4**
+**WaveformMatcher v1.5.5**
 สร้างด้วยความช่วยเหลือของ Claude Code และ Codex
 [รายงานปัญหาและดาวน์โหลด](https://github.com/wtembundit/WaveformMatcher)

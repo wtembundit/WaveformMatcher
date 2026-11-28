@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.5.5
+
+### Added
+
+- Preview view (Command 3): every sync clip and multicam as the export will make them, as cards that skim on hover. Show All / Multicam / Sync clips / Not synced / Needs a look (in the bar where the Sync table's filters are), group by Scene, Reel, folder or keyword, card size, and Export As (Multicam or Sync Clips) without going to the sidebar. Cards warn when a clip has no audio, sync looks low, or its name fell back to the audio's, and show "+ 50FPS 1×" when Export Video Speed Duplicate adds a normal-speed copy. The main search finds cards by name, file, scene, take or any metadata
+- Open a card (double-click) to check it as Final Cut Pro will get it: the picture at the project's frame size with Fit / Fill and Safety Crop, a real-time angle viewer (1–9 switch angles, top to bottom), the facts Final Cut Pro gets (name, angles, audio, frame, trim, speed copies), full screen (Shift Command F) and Video Output on a second display. Esc or Command [ goes back
+- Edit sync on the card's page with Sync View's Timeline Detail: hover to skim, Space, J K L, Option-scroll or pinch to zoom, sideways scroll to pan, Snapping (N) to the playhead, FCP markers and Detect Slate guides, a retime band on speed-changed clips, and the audio split into channels with mute and volume. Drag a camera or the audio to slide its sync (only that lane moves), nudge with , and . (Shift: 10 frames), or set a sync point on a camera and on the audio with M and they line up. Detect Slate and Use Detect Slate work here too, Video Speed can be changed, and Resync redoes one camera or every angle by waveform or timecode; each lane shows how it is synced. Every change goes to the Sync table and Undo takes it back; Revert returns to how the clip was when opened
+- Add an angle to a multicam from the card's page or the + on its card: a picker of clips without audio, likely ones first (same scene and take, same scene, timecode overlapping the audio), grouped by scene, camera, folder or reel, with a player and skimming to check it is the right file. Remove Angle asks first
+- Add Audio to a clip without audio from the + on its card or its page: the clip becomes a sync clip or a multicam angle, as Export As is set
+- Clips last edited in Preview are marked in the Sync table (saved with the project)
+- The Sync table chooses audio in a picker window: Nearest by timecode, All audio, Not used yet, or a group by folder, scene, reel or keyword; Space plays the highlighted audio and hovering its seek bar skims it. No Audio clears it in one click
+- Import Metadata remembers the columns chosen for each field, and several report columns can be joined into one field (e.g. Episode and Scene)
+- Find & Replace searches the selected cells or everything, keeps the selection while finding, and a column header click selects the whole column
+- Timeline lanes in Sync View show Final Cut Pro's retime band (Fast (200%) / Slow (50%))
+
+### Changed
+
+- Command 3 opens Preview and Command 4 shows or hides the sidebar (Command 3 was the sidebar)
+- The Mini Player, the Metadata View transport bar and Preview use Sync View's transport: a seek bar with FCP markers, sync point and slate guide, then source timecode and elapsed time, frame steps and the view's own controls
+- Multicam names from metadata use any angle that has the chosen fields, and the multicam itself (shown in the Angle Editor) is named like its mc-clip
+- MC Angle Name uses the Camera Angle and Camera Name shown in the Metadata table, edits included
+- Resizing Sync View's viewer (and Preview's panes) moves a guide line and applies on release, instead of redrawing the whole window at every step
+- The audio picker's sidebar is wider, so "Nearest by timecode" is no longer cut off
+
+### Fixed
+
+- Names, roles or an event name containing & made Final Cut Pro reject the FCPXML (DTD error). They are now escaped, and importing FCPXML decodes them; checked with Final Cut Pro 13
+- Two media files with the same name from different folders (e.g. T01.wav from two sound recorders) were merged into one asset and one multicam. Each file is now its own
+- Trim To Video Area started a multicam at the first camera by name: a camera (and the audio) that started earlier lost its head in Final Cut Pro. The multicam now starts at the earliest camera
+- MC Angle Name ignored Camera Angle or Camera Name typed in the Metadata table
+- A camera stopped and started again in one take became a separate angle for each clip. Its clips that do not overlap now share one angle, one after another with gaps between, in Final Cut Pro and in Preview (clips that overlap still get their own)
+- Find & Replace: Command V pasted into the table instead of the field, Return replaced all instead of finding the next, and finding lost the selection
+- The Metadata table's fill handle could cover a cell's reset button; Delete now clears the selected cells
+- Space could do nothing in Sync View after several clips had been selected, until another key was pressed
+- Search did not find Thai text spelled with ํา (as PDF and OCR text often is) when typed with ำ
+
 ## 1.5.4
 
 ### Added

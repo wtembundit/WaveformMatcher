@@ -11,9 +11,10 @@
 6. [Standard Workflow](#6-standard-workflow)
 7. [Metadata View](#7-metadata-view)
 8. [Timeline Detail](#8-timeline-detail)
-9. [Advanced Features](#9-advanced-features)
-10. [Keyboard Shortcuts](#10-keyboard-shortcuts)
-11. [Resources & Links](#11-resources--links)
+9. [Preview View](#9-preview-view)
+10. [Advanced Features](#10-advanced-features)
+11. [Keyboard Shortcuts](#11-keyboard-shortcuts)
+12. [Resources & Links](#12-resources--links)
 
 ---
 
@@ -514,7 +515,8 @@ Import workflow:
 3. Choose the matching rule. Prefer exact Filename/Path; structured reports may offer Reel + Clip or token-based matching.
 4. Map each source column to an existing metadata field, Ignore it, or create a custom field.
 5. Check the matched, needs-review, and skipped counts before applying.
-   - **Shot / Cut** (when the report has a shot or cut column): Final Cut Pro has Scene and Take but no Shot. Keep it apart, or join it to the scene (1.11_7, 24C3) or the take (7_1) with `_` `/` `-` `.` `C` `S` or your own separator. Joined to the scene, **Split it back in Scene Grouping** sets the Scene Grouping rule to the same separator.
+   - **Remembered choices**: the field you choose for a column is remembered by the column's name, so the next report with the same columns maps itself (Description → Note, FPS → Rec FPS). Such rows show **Remembered**; **Forget remembered choices** maps by name again.
+   - **Joined fields**: send two or more columns to the same field (Episode, Scene and Shot to Scene) and they are joined in one value. Order the parts with ‹ ›, and choose what goes between each pair: `_` `/` `-` `.` space `C` `S`. The example shows the first row (EP03 + 1.11 + 7 → EP03_1.11_7); a blank part is left out with its separator. Joined into Scene, the box sets Scene Grouping to split the last part back off (cut marker for a letter, separator for a symbol). Order and separators are remembered too.
    - **Fill blanks**: a blank Lens, FPS, Sync, MOS, T-Stop, Filter or Description cell often means "same as above". Leave blank, fill from above within a shot (a new shot or scene starts again), or fill from above until it changes, for the columns you choose. Slate End, Good Take and notes are never filled.
    - The preview table shows the rows as they will be imported, with filled cells in blue. Both settings are remembered.
 6. Leave **Overwrite manual edits** off unless the imported report should replace existing manual work.
@@ -571,9 +573,45 @@ Auto Lock is enabled by default. Turn it off when you want to place and inspect 
 
 ---
 
-## 9. Advanced Features
+## 9. Preview View
 
-### 9.1 Detect Slate
+Preview (`Cmd+3`, or **Preview** in the bar above the table) shows every sync clip and multicam as the export will make them with the current settings, before you export.
+
+### 9.1 Cards
+
+- One card per multicam (one per audio file) or per sync clip, then one per clip without audio. Move the pointer across a card to skim its cameras.
+- The badge says what the clip becomes (**MC · 3**, **SYNC**, **NO AUDIO**). A warning shows clips without audio, low-confidence sync, and names that fell back to the audio's name. **+ 50FPS 1×** means Export Video Speed Duplicate adds a normal-speed copy.
+- **All / Multicam / Sync clips / Not synced / Needs a look** filter the cards (in the bar where the Sync table's filters are). **Group By** sorts them into Scene, Reel, folder or keyword sections. **Export As** switches Multicam / Sync Clips here as in the sidebar. The slider sets the card size.
+- The main search finds cards by name, file, scene, take or any metadata value.
+- **+** on a card: **Add Audio** for a clip without audio (it becomes a sync clip or a multicam angle, as Export As is set), **Add Angle** for a multicam.
+
+### 9.2 Opening a Card
+
+Double-click a card. `Esc` or `Cmd+[` goes back to all clips.
+
+- The viewer shows the picture at the project's frame size with Fit / Fill and Safety Crop, as Final Cut Pro will. The button at the top right (or `Shift+Cmd+F`) plays full screen; Video Output shows it on a second display.
+- The angle viewer on the left plays every camera in real time. Click an angle, or press `1`–`9` (top to bottom), to view it.
+- Under the picture: the seek bar (with FCP markers, sync points and slate guides), play, timecode, frame steps, the viewed camera's **Video Speed** and **Set Sync Point**.
+- **What Final Cut Pro gets** lists the name, angles, audio, frame, trim and speed copies.
+- Drag the bars between the panes to resize them (the timeline's tracks grow with it); double-click a bar for the default size.
+
+### 9.3 Editing Sync
+
+The timeline works like Sync View's Timeline Detail: hover to skim, `Space` to play (from the skimmed point while skimming), `J` `K` `L`, Option-scroll or pinch to zoom, sideways scroll to pan, `Cmd++` / `Cmd+-` / `0` to zoom and fit.
+
+- **Slide**: drag a camera or the audio lane; only that lane moves. With **Snapping** (`N`) its start, end, clap guide, sync point and markers stick to the playhead. Or pick a lane and press `,` / `.` (Shift: 10 frames).
+- **Sync points**: put the playhead on the clap in a camera and press `M`, then on the clap in the audio and press `M`: the camera slides so they meet.
+- **Detect Slate** finds the clap; **Use Detect Slate** (yellow) lines it up; then **Slate in Use**.
+- **Resync** redoes the picked camera, or every angle one after another, by waveform or timecode. Each camera lane shows how it is synced now (Waveform, Timecode, Slate, Manual, Preview edit).
+- **Add Angle** offers clips without audio, likely ones first (same scene and take, same scene, timecode overlapping the audio), with a player (`Space`) and skimming. A clip already synced to another audio file is not listed. **Remove Angle** asks first.
+- The audio rows show each channel with a mute button (exported, as in Sync View; Option-click to solo) and a listening volume fader.
+- Every change goes to the Sync table, marked as edited in Preview, and `Cmd+Z` takes it back. **Revert** returns the clip to how it was when you opened it.
+
+---
+
+## 10. Advanced Features
+
+### 10.1 Detect Slate
 
 **What is a Film Slate?**
 
@@ -665,7 +703,7 @@ When you click Detect Slate, the system saves:
 
 **Recommendation:** Use Detect Slate as a **starting point** only — always verify and adjust with Manual Sync
 
-### 9.2 Auto Speed
+### 10.2 Auto Speed
 
 **What is Auto Speed?**
 
@@ -715,7 +753,7 @@ Auto Speed works when clips have **Record Frame Rate** metadata from:
    - Speed saved in FCPXML
    - When imported to Final Cut Pro, clips play at calculated speed
 
-### 9.3 Project Files (.wmproj)
+### 10.3 Project Files (.wmproj)
 
 **What is .wmproj?**
 
@@ -751,7 +789,7 @@ WaveformMatcher project file used to save work-in-progress for later continuatio
 
 ---
 
-### 9.4 Video Output on a Second Display
+### 10.4 Video Output on a Second Display
 
 Show the picture full screen on another display while you keep working on the main screen.
 
@@ -761,7 +799,7 @@ Show the picture full screen on another display while you keep working on the ma
 - **Overlay (burn-in):** **View → Show Overlay on Output** turns it on; **View → Output Overlay…** chooses what it shows. Pick any of Source Timecode, Audio Timecode, Video and Audio Filename, Scene, Take, Reel, Camera Name, Angle, Note, Sync Status, Speed, Rec FPS and your own text; put each in one of six places (top or bottom; left, center or right), with or without a short label (SRC, SC, TK…), and drag to set their order. Text size, color (white or yellow), background and margin are adjustable, with a live preview. The settings are remembered.
 - With one display only, the command is unavailable ("Connect a second display"). If the output display is disconnected, Video Output turns off.
 
-## 10. Keyboard Shortcuts
+## 11. Keyboard Shortcuts
 
 **Customize:** **Help → Keyboard Shortcuts…** lists every command. Click a command's key and press the new one (Esc cancels); the window warns when the key is already used by another command, which then gives it up. Reset puts one command back, Reset All all of them. Commands without a built-in key — Detect Slate, Use Detect Slate, Lock Sync, Auto Lock, Timeline Detail, Send to Final Cut Pro, the output overlay and its settings, Open Mini Player — can be given one. The tables below list the built-in keys.
 
@@ -777,8 +815,8 @@ Show the picture full screen on another display while you keep working on the ma
 | Open Media Files | `Shift+Cmd+I` |
 | Viewer fullscreen | `Shift+Cmd+F` |
 | User Manual | `Shift+Cmd+/` |
-| Sync View / Metadata View | `Cmd+1` / `Cmd+2` |
-| Show/Hide Sidebar | `Cmd+3` |
+| Sync View / Metadata View / Preview | `Cmd+1` / `Cmd+2` / `Cmd+3` |
+| Show/Hide Sidebar | `Cmd+4` |
 | Focus Search | `Option+F` |
 | Import / Export Metadata | `Option+Cmd+I` / `Option+Cmd+E` |
 
@@ -867,9 +905,24 @@ Show the picture full screen on another display while you keep working on the ma
 
 The complete searchable list is available from **Help → Keyboard Shortcuts…**.
 
+### Preview
+| Action | Shortcut |
+|--------|----------|
+| Open Preview | `Cmd+3` |
+| Open a card / back to all clips | Double-click / `Esc` or `Cmd+[` |
+| View angle 1–9 | `1`–`9` |
+| Play / pause, shuttle | `Space`, `J` `K` `L` |
+| Step a frame | `←` / `→` |
+| Slide the picked lane | `,` / `.` (Shift: 10 frames) |
+| Sync point | `M` |
+| Snapping | `N` |
+| Skimming / audio skimming | `S` / `Shift+S` |
+| Zoom, fit, pan | `Cmd++` / `Cmd+-`, `0`, `[` / `]` |
+| Full screen | `Shift+Cmd+F` |
+
 ---
 
-## 11. Resources & Links
+## 12. Resources & Links
 
 ### Downloads & Documentation
 
@@ -957,6 +1010,6 @@ Timecode is a system for assigning "time addresses" (Hours:Minutes:Seconds:Frame
 
 ---
 
-**WaveformMatcher v1.5.4**
+**WaveformMatcher v1.5.5**
 Built with assistance from Claude Code and Codex
 [Report Issues and Downloads](https://github.com/wtembundit/WaveformMatcher)

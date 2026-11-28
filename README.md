@@ -53,6 +53,10 @@ WaveformMatcher 1.4.6 and later is signed with a Developer ID certificate and no
 - [คู่มือการใช้งาน (ภาษาไทย)](docs/UserManual.th.md)
 - [User Manual PDF](UserManual.pdf)
 
+## 1.5.5 Release Notes
+
+WaveformMatcher 1.5.5 adds Preview (Command 3): every sync clip and multicam as the export will make them, as cards you can filter, group and search. Open one to see it at the project's frame size with Fit / Fill, play every angle at once, and fix it with the same Timeline Detail as Sync View: slide sync, set sync points, Detect Slate, Resync one camera or every angle, add or remove angles, or add audio to a clip without it. The Sync table chooses audio in a picker window where Space plays it; Import Metadata remembers columns and can join them; Find & Replace works in the selection. Fixed: names with & that made Final Cut Pro reject the FCPXML, same-named files from different folders merged into one, Trim To Video Area cutting the head of a camera that started before the first one, and MC Angle Name ignoring the Metadata table.
+
 ## 1.5.4 Release Notes
 
 WaveformMatcher 1.5.4 reads many more camera report PDFs, and faster. Reports with a text layer (offload reports such as ShotPutPro, camera report tables, ZoeLog) are read directly, usually in under a second, and Thai text that macOS-made PDFs used to turn into symbols or strip of tone marks now reads correctly. Scanned and handwritten camera reports, two-camera sheets and cards written in the margin are read by their columns; check handwriting, the roll number above all, before applying. Metadata → Convert PDF Reports to CSV checks reports without footage. The import can fill blank cells from the row above and join a report's shot or cut number to Scene or Take.
