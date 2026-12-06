@@ -3,6 +3,32 @@
     <channel>
         <title>WaveformMatcher</title>
         <item>
+            <title>1.5.6</title>
+            <sparkle:fullReleaseNotesLink>https://github.com/wtembundit/WaveformMatcher/releases</sparkle:fullReleaseNotesLink>
+            <pubDate>Sun, 06 Dec 2026 19:59:44 +0700</pubDate>
+            <link>https://wtembundit.github.io/WaveformMatcher/</link>
+            <sparkle:version>41</sparkle:version>
+            <sparkle:shortVersionString>1.5.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;margin:8px 12px}h3{font-size:13px;margin:10px 0 4px}ul{margin:0;padding-left:18px}li{margin:3px 0}</style>
+<h3>Added</h3>
+<ul>
+<li>Help → Report a Problem…: describe what happened and save a text report (app and macOS version, Mac model and memory, the project's counts, formats and settings, whether media is on internal, external or network drives, and the app's recent log), then open a prefilled GitHub issue to attach it to. File names go in only when you tick them; folders never do. Nothing is sent until you post the issue</li>
+<li>The app keeps a short log of what you do (no names or paths) and notes when it stops responding, for how long, and what it was doing just before, with the memory in use. Every time the app stopped responding or did not quit normally is kept on your Mac until you clear it, so a report made days later still has it</li>
+<li>After a force quit or crash, the next launch offers to report the problem, with the log of the run that ended</li>
+<li>Unsaved projects are recovered: while a project has unsaved changes, saved before or never, a copy is kept every 20 seconds. If the app quits without saving (force quit, crash), the next launch offers to recover it</li>
+<li>Preview shows the slate's visible range (yellow box) on the camera lanes and the seek bar, as Sync View does</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Preview could stop responding with black cards in large projects: every card's camera files decoded their thumbnails at once. At most three decode at a time now, cards scrolled away give up their place, and a file that does not answer gives up after 15 seconds</li>
+<li>Preview showed Slate in Use as soon as Detect Slate found a slate, before it was used. Use Detect Slate in Preview now sets the slate as the clip's sync points, as in Sync View, so both views agree</li>
+<li>Back in Sync View from a clip opened in Preview, the table still selected the clip selected before; it now selects the opened clip</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/wtembundit/WaveformMatcher/releases/download/v1.5.6/WaveformMatcher-1.5.6.dmg" length="21088731" type="application/octet-stream" sparkle:edSignature="DVImRPnZe43uyFKBhPHWQNeCE873d8aL0ii31OaLFPGtAcUxbyrYtwM8S/P+9Bw9uJTT/Kp2tOnS8CwUwVbPAA=="/>
+        </item>
+        <item>
             <title>1.5.5</title>
             <sparkle:fullReleaseNotesLink>https://github.com/wtembundit/WaveformMatcher/releases</sparkle:fullReleaseNotesLink>
             <pubDate>Sat, 28 Nov 2026 09:58:19 +0700</pubDate>
@@ -73,28 +99,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/wtembundit/WaveformMatcher/releases/download/v1.5.4/WaveformMatcher-1.5.4.dmg" length="18935441" type="application/octet-stream" sparkle:edSignature="2Sq3YiI/wU3I3gdGE+JbleRD2v/FVHL3ET06MzbIUKwGCBRn0E7CcOp4mjwj3PGu6OTCuHzPWMihc13sjH45CA=="/>
-        </item>
-        <item>
-            <title>1.5.3</title>
-            <sparkle:fullReleaseNotesLink>https://github.com/wtembundit/WaveformMatcher/releases</sparkle:fullReleaseNotesLink>
-            <description><![CDATA[
-<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;margin:8px 12px}h3{font-size:13px;margin:10px 0 4px}ul{margin:0;padding-left:18px}li{margin:3px 0}</style>
-<h3>Added</h3>
-<ul>
-<li>Safety Crop export option for cameras shot wide to stabilize or track: the camera clip inside each sync clip and multicam angle is scaled up by the chosen percentage (10 % → 110 %) while the sync or multicam clip stays at 100 %. Saved with the project</li>
-<li>Wrap Clips Without Sync export option: clips with no audio become sync clips, in Multicam export too, taking the project's frame size, Spatial Conform and Safety Crop like synced clips (useful for clips shot in another aspect ratio, and for high-speed clips to retime and stabilize). Saved with the project</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Clips without sync were exported without the Spatial Conform (Fit / Fill) chosen for the synced clips</li>
-</ul>
-            ]]></description>
-            <pubDate>Sun, 25 Oct 2026 09:42:56 +0700</pubDate>
-            <link>https://wtembundit.github.io/WaveformMatcher/</link>
-            <sparkle:version>38</sparkle:version>
-            <sparkle:shortVersionString>1.5.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/wtembundit/WaveformMatcher/releases/download/v1.5.3/WaveformMatcher-1.5.3.dmg" length="18396767" type="application/octet-stream" sparkle:edSignature="26gUYxE979W24UIcyJKOyUAofa1sieDFBhKi3u+bLpv/5soJ+oerzqpvi2PxXQbYIOosXunxIECWEk/AMKDsBg=="/>
         </item>
     </channel>
 </rss>

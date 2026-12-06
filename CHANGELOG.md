@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.6
+
+### Added
+
+- Help → Report a Problem…: describe what happened and save a text report (app and macOS version, Mac model and memory, the project's counts, formats and settings, whether media is on internal, external or network drives, and the app's recent log), then open a prefilled GitHub issue to attach it to. File names go in only when you tick them; folders never do. Nothing is sent until you post the issue
+- The app keeps a short log of what you do (no names or paths) and notes when it stops responding, for how long, and what it was doing just before, with the memory in use. Every time the app stopped responding or did not quit normally is kept on your Mac until you clear it, so a report made days later still has it
+- After a force quit or crash, the next launch offers to report the problem, with the log of the run that ended
+- Unsaved projects are recovered: while a project has unsaved changes, saved before or never, a copy is kept every 20 seconds. If the app quits without saving (force quit, crash), the next launch offers to recover it
+- Preview shows the slate's visible range (yellow box) on the camera lanes and the seek bar, as Sync View does
+
+### Fixed
+
+- Preview could stop responding with black cards in large projects: every card's camera files decoded their thumbnails at once. At most three decode at a time now, cards scrolled away give up their place, and a file that does not answer gives up after 15 seconds
+- Preview showed Slate in Use as soon as Detect Slate found a slate, before it was used. Use Detect Slate in Preview now sets the slate as the clip's sync points, as in Sync View, so both views agree
+- Back in Sync View from a clip opened in Preview, the table still selected the clip selected before; it now selects the opened clip
+
 ## 1.5.5
 
 ### Added

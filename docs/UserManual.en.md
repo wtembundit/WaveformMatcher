@@ -799,6 +799,14 @@ Show the picture full screen on another display while you keep working on the ma
 - **Overlay (burn-in):** **View → Show Overlay on Output** turns it on; **View → Output Overlay…** chooses what it shows. Pick any of Source Timecode, Audio Timecode, Video and Audio Filename, Scene, Take, Reel, Camera Name, Angle, Note, Sync Status, Speed, Rec FPS and your own text; put each in one of six places (top or bottom; left, center or right), with or without a short label (SRC, SC, TK…), and drag to set their order. Text size, color (white or yellow), background and margin are adjustable, with a live preview. The settings are remembered.
 - With one display only, the command is unavailable ("Connect a second display"). If the output display is disconnected, Video Output turns off.
 
+### 10.5 Problem Reports and Recovery
+
+- **Help → Report a Problem…**: describe what happened, then **Save & Open GitHub Issue** saves a text report and opens a new GitHub issue with the version filled in; drag the report into it and post. **Save Report…** only saves the file. **Show Report** shows exactly what is in it. File names are included only when you tick them; folder paths never are. Nothing is sent until you post the issue.
+- The report holds the app and macOS version, the Mac model and memory, the project's counts, formats and settings, whether media is on internal, external or network drives, the app's recent log, and every time the app stopped responding or did not quit normally. Those times are kept on your Mac until you click **Clear History**.
+- If macOS saved its own report of a hang or crash, **macOS Reports Folder** opens it (files named WaveformMatcher… .hang or .ips): drag it into the issue too.
+- After a force quit or crash, the next launch offers to report the problem.
+- **Unsaved project recovery**: while a project has unsaved changes, a copy is kept every 20 seconds, even if the project was never saved. After a force quit or crash the next launch asks: **Recover** opens it unsaved (save it to keep it), **Delete Copy** removes it, **Decide Later** asks again next time.
+
 ## 11. Keyboard Shortcuts
 
 **Customize:** **Help → Keyboard Shortcuts…** lists every command. Click a command's key and press the new one (Esc cancels); the window warns when the key is already used by another command, which then gives it up. Reset puts one command back, Reset All all of them. Commands without a built-in key — Detect Slate, Use Detect Slate, Lock Sync, Auto Lock, Timeline Detail, Send to Final Cut Pro, the output overlay and its settings, Open Mini Player — can be given one. The tables below list the built-in keys.
@@ -1010,6 +1018,6 @@ Timecode is a system for assigning "time addresses" (Hours:Minutes:Seconds:Frame
 
 ---
 
-**WaveformMatcher v1.5.5**
+**WaveformMatcher v1.5.6**
 Built with assistance from Claude Code and Codex
 [Report Issues and Downloads](https://github.com/wtembundit/WaveformMatcher)
