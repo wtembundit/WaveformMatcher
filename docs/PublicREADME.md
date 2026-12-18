@@ -53,6 +53,10 @@ WaveformMatcher 1.4.6 and later is signed with a Developer ID certificate and no
 - [คู่มือการใช้งาน (ภาษาไทย)](docs/UserManual.th.md)
 - [User Manual PDF](UserManual.pdf)
 
+## 1.5.7 Release Notes
+
+WaveformMatcher 1.5.7 lets footage of different shapes keep its own frame. Sync Clip Frame Size (in the sidebar, under Resolution) can give each sync clip its camera's own frame size, like Final Cut Pro's Use the Video Frame Size, so a vertical 9:16 clip becomes a vertical sync clip. A multicam has one frame size for all its angles: Multicam Frame Size follows the project Resolution, the first angle, or a camera you choose by its MC Angle Name (Cam A, Cam B...). Both are saved with the project, and Preview shows each clip in the frame it gets in Final Cut Pro. Fixed: going back to All Clips in Preview jumped to the top of the grid instead of the selected card.
+
 ## 1.5.6 Release Notes
 
 WaveformMatcher 1.5.6 helps when something goes wrong. Help → Report a Problem… saves a text report (versions, Mac, the project's counts and settings, and the app's recent log) and opens a prefilled GitHub issue to attach it to; nothing is sent until you post it, and file names go in only when you choose. The app now notes when it stops responding and what it was doing, keeps those notes until you clear them, and after a force quit offers to report the problem. A project with unsaved changes, even one never saved, is kept every 20 seconds and offered back after a force quit or crash. Fixed: Preview could freeze with black cards in large projects (thumbnails now decode a few at a time), and Preview showed Slate in Use before the slate was used.

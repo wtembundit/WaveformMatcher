@@ -362,6 +362,16 @@ Return to the left sidebar, **Output Setup** section:
 - Output resolution
 - Choose: 720p, 1080p, 4K or Custom
 
+**Sync Clip Frame Size:** (under Resolution, for sync clips)
+- **Project**: every sync clip takes the Resolution above (the cameras inside use Spatial Conform)
+- **Video**: each sync clip takes its camera's own frame size, like Final Cut Pro's "Use the video frame size": a vertical 9:16 clip becomes a vertical sync clip. The frame rate stays the Project FPS
+
+**Multicam Frame Size:** (Multicam export) a multicam has one frame size for all its angles
+- **Project**: the Resolution above
+- **First Angle**: the frame size of the first angle's camera
+- **Cam A, Cam B...**: the camera with that MC Angle Name leads; a multicam without that camera uses the Resolution above
+- Both options are saved with the project, and Preview shows each clip in the frame it will get
+
 #### Additional Options
 
 **Clip Name:** Choose the naming source
@@ -384,7 +394,7 @@ Return to the left sidebar, **Output Setup** section:
 
 **Wrap Clips Without Sync:**
 - **Off**: clips with no audio are exported as plain clips (with the same Spatial Conform)
-- **On**: each becomes a sync clip, in Multicam export too (a sync clip is easier to retime and stabilize than an mc-clip, and such clips are often high-speed). The sync clip takes the project's frame size, so a clip shot in another aspect ratio sits in the same frame as the synced clips, and the camera inside gets the same Spatial Conform and Safety Crop. Saved with the project
+- **On**: each becomes a sync clip, in Multicam export too (a sync clip is easier to retime and stabilize than an mc-clip, and such clips are often high-speed). The sync clip takes the Sync Clip Frame Size (the Resolution, or the camera's own size), and the camera inside gets the same Spatial Conform and Safety Crop. Saved with the project
 
 **Trim To Video Area:**
 - **On (Recommended)**: Trim output to video-only range
@@ -589,7 +599,7 @@ Preview (`Cmd+3`, or **Preview** in the bar above the table) shows every sync cl
 
 Double-click a card. `Esc` or `Cmd+[` goes back to all clips.
 
-- The viewer shows the picture at the project's frame size with Fit / Fill and Safety Crop, as Final Cut Pro will. The button at the top right (or `Shift+Cmd+F`) plays full screen; Video Output shows it on a second display.
+- The viewer shows the picture in the frame the clip gets in Final Cut Pro (Resolution, or Sync Clip / Multicam Frame Size) with Fit / Fill and Safety Crop, as Final Cut Pro will. The button at the top right (or `Shift+Cmd+F`) plays full screen; Video Output shows it on a second display.
 - The angle viewer on the left plays every camera in real time. Click an angle, or press `1`–`9` (top to bottom), to view it.
 - Under the picture: the seek bar (with FCP markers, sync points and slate guides), play, timecode, frame steps, the viewed camera's **Video Speed** and **Set Sync Point**.
 - **What Final Cut Pro gets** lists the name, angles, audio, frame, trim and speed copies.
@@ -1018,6 +1028,6 @@ Timecode is a system for assigning "time addresses" (Hours:Minutes:Seconds:Frame
 
 ---
 
-**WaveformMatcher v1.5.6**
+**WaveformMatcher v1.5.7**
 Built with assistance from Claude Code and Codex
 [Report Issues and Downloads](https://github.com/wtembundit/WaveformMatcher)

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.7
+
+### Added
+
+- Sync Clip Frame Size (sidebar, under Resolution): Project Resolution, as before, or Use the Video Frame Size, so each sync clip takes its camera's frame size, like Final Cut Pro's own option. Footage of several shapes (16:9, vertical 9:16, 4:5, DCI) no longer has to fit one frame
+- Multicam Frame Size: a multicam has one frame size for all its angles, so choose Project Resolution, First Angle, or a camera by its MC Angle Name (Follow Cam A, Follow Cam B...). A multicam without that camera uses the Resolution. Saved with the project
+- Preview shows each clip in the frame size it gets in Final Cut Pro
+
+### Fixed
+
+- Preview: going back to All Clips from an opened clip jumped to the top of the grid; it now keeps the selected card in view
+
 ## 1.5.6
 
 ### Added

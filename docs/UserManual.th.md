@@ -362,6 +362,16 @@ Extension จะขึ้นใน Final Cut Pro (Window → Extensions) เม�
 - ความละเอียดของ output
 - เลือก: 720p, 1080p, 4K หรือ Custom
 
+**ขนาดเฟรม Sync Clip:** (ใต้ Resolution สำหรับ sync clip)
+- **ตามโปรเจกต์**: ทุก sync clip ใช้ Resolution ด้านบน (กล้องข้างในใช้ Spatial Conform)
+- **ตามวิดีโอ**: แต่ละ sync clip ใช้ขนาดเฟรมของกล้องเอง เหมือน "Use the video frame size" ของ Final Cut Pro คลิปแนวตั้ง 9:16 จึงได้ sync clip แนวตั้ง ส่วน frame rate ยังเป็น Project FPS
+
+**ขนาดเฟรม Multicam:** (export แบบ Multicam) multicam หนึ่งตัวมีขนาดเฟรมเดียวสำหรับทุก angle
+- **ตามโปรเจกต์**: ใช้ Resolution ด้านบน
+- **Angle แรก**: ใช้ขนาดเฟรมของกล้องใน angle แรก
+- **Cam A, Cam B...**: ใช้กล้องที่มี MC Angle Name นั้นเป็นหลัก multicam ที่ไม่มีกล้องนั้นจะใช้ Resolution ด้านบน
+- ทั้งสองค่าบันทึกไปกับโปรเจกต์ และ Preview แสดงแต่ละคลิปตามขนาดเฟรมที่จะได้จริง
+
 #### ตัวเลือกเพิ่มเติม
 
 **Clip Name:** เลือกที่มาของชื่อคลิป
@@ -384,7 +394,7 @@ Extension จะขึ้นใน Final Cut Pro (Window → Extensions) เม�
 
 **ห่อคลิปที่ไม่ได้ sync:**
 - **ปิด**: คลิปที่ไม่มี audio export เป็นคลิปธรรมดา (ได้ Spatial Conform แบบเดียวกัน)
-- **เปิด**: แต่ละคลิปจะเป็น sync clip ทั้งใน export แบบ Sync Clips และ Multicam (sync clip ปรับ speed และ stabilize ได้ง่ายกว่า mc-clip และคลิปพวกนี้มักเป็น hi-speed) sync clip ใช้ขนาดภาพของโปรเจกต์ คลิปที่ถ่ายมาอัตราส่วนอื่นจึงอยู่ใน frame เดียวกับคลิปที่ sync แล้ว และคลิปกล้องข้างในได้ Spatial Conform กับ Safety Crop เหมือนกัน ค่าจะบันทึกไปกับโปรเจกต์
+- **เปิด**: แต่ละคลิปจะเป็น sync clip ทั้งใน export แบบ Sync Clips และ Multicam (sync clip ปรับ speed และ stabilize ได้ง่ายกว่า mc-clip และคลิปพวกนี้มักเป็น hi-speed) sync clip ใช้ขนาดเฟรมตาม "ขนาดเฟรม Sync Clip" (Resolution หรือขนาดของกล้องเอง) และคลิปกล้องข้างในได้ Spatial Conform กับ Safety Crop เหมือนกัน ค่าจะบันทึกไปกับโปรเจกต์
 
 **Trim To Video Area:**
 - **เปิด (แนะนำ)**: Trim output ให้เหลือเฉพาะช่วงที่มีภาพวิดีโอ
@@ -589,7 +599,7 @@ Preview (`Cmd+3` หรือปุ่ม **Preview** บนแถบเหน�
 
 ดับเบิลคลิกการ์ด กด `Esc` หรือ `Cmd+[` เพื่อกลับไปหน้าคลิปทั้งหมด
 
-- viewer แสดงภาพตามขนาดเฟรมของโปรเจกต์ พร้อม Fit / Fill และ Safety Crop เหมือนใน Final Cut Pro ปุ่มมุมขวาบน (หรือ `Shift+Cmd+F`) เล่นเต็มจอ และ Video Output แสดงบนจอที่สอง
+- viewer แสดงภาพตามขนาดเฟรมที่คลิปจะได้ใน Final Cut Pro (Resolution หรือขนาดเฟรม Sync Clip / Multicam) พร้อม Fit / Fill และ Safety Crop เหมือนใน Final Cut Pro ปุ่มมุมขวาบน (หรือ `Shift+Cmd+F`) เล่นเต็มจอ และ Video Output แสดงบนจอที่สอง
 - angle viewer ด้านซ้ายเล่นทุกกล้องตามเวลาจริง คลิก angle หรือกด `1`–`9` (บนลงล่าง) เพื่อดู
 - ใต้ภาพ: แถบ scrub (marker ของ FCP, จุด sync, จุด slate), เล่น, timecode, เลื่อนทีละเฟรม, **Video Speed** ของกล้องที่ดู และ **Set Sync Point**
 - **What Final Cut Pro gets** บอกชื่อ angle เสียง เฟรม การ trim และคลิปความเร็วปกติ
@@ -1018,6 +1028,6 @@ Timecode คือระบบการกำหนด "ที่อยู่เ
 
 ---
 
-**WaveformMatcher v1.5.6**
+**WaveformMatcher v1.5.7**
 สร้างด้วยความช่วยเหลือของ Claude Code และ Codex
 [รายงานปัญหาและดาวน์โหลด](https://github.com/wtembundit/WaveformMatcher)
